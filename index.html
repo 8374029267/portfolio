@@ -1,25 +1,79 @@
+<!DOCTYPE html>
 <html>
-<body style="text-align:center; font-family:Arial; background:#f2f2f2; padding:20px;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f172a;color:white}
+nav{display:flex;justify-content:space-between;padding:15px 20px;background:#1e293b;position:sticky;top:0}
+nav b{color:#38bdf8;font-size:20px}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#0ea5e9,#7c3aed)}
+.hero img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:4px solid white}
+.hero h1{font-size:32px;margin-top:15px}
+.hero p{margin:10px 0;color:#e0e7ff}
+.btn{background:white;color:black;padding:10px 20px;border-radius:25px;display:inline-block;text-decoration:none;font-weight:bold;margin-top:10px}
+.section{padding:30px 20px;max-width:800px;margin:auto}
+.card{background:#1e293b;padding:20px;border-radius:15px;margin-top:15px}
+.card h3{color:#38bdf8;margin-bottom:8px}
+.skill{display:inline-block;background:#334155;padding:8px 15px;border-radius:20px;margin:5px;font-size:14px}
+.project{display:flex;gap:15px;background:#1e293b;padding:15px;border-radius:15px;margin-top:15px;align-items:center}
+.project img{width:80px;height:80px;object-fit:cover;border-radius:10px}
+.footer{text-align:center;padding:20px;background:#020617;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<nav><b>LENOVO.</b><div><a href="#">Home</a><a href="#">Skills</a><a href="#">Projects</a></div></nav>
+
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500">
 <h1>Hi, I'm Lenovo 👋</h1>
-<p>Welcome to my Portfolio</p>
+<p>Cloud & DevOps Learner | From Munugode, Telangana</p>
+<p>I build websites on AWS and automate with Terraform.</p>
+<a class="btn" href="#">View My Work ↓</a>
+</div>
 
-<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" width="300" style="border-radius:15px;">
+<div class="section">
+<h2>✨ About Me</h2>
+<div class="card">
+<p>I am learning Cloud and DevOps. I love to build real projects, not just theory. My dream is to become a Cloud Engineer and work on big AWS projects.</p>
+<p style="margin-top:10px">📍 Munugode, Telangana | 🎓 Student | 💻 Cloud Lover</p>
+</div>
 
-<h2>About Me</h2>
-<p>I am learning Cloud and DevOps. I am from Munugode, Telangana. I love to build websites on AWS.</p>
+<h2 style="margin-top:30px">🚀 My Skills</h2>
+<div style="margin-top:15px">
+<span class="skill">☁️ AWS</span>
+<span class="skill">⚙️ Terraform</span>
+<span class="skill">🐧 Linux</span>
+<span class="skill">🐙 GitHub</span>
+<span class="skill">🌐 HTML / CSS</span>
+<span class="skill">🐳 Docker (Learning)</span>
+</div>
 
-<h2>My Skills</h2>
-<p>✅ Terraform<br>
-✅ AWS<br>
-✅ GitHub<br>
-✅ HTML</p>
+<h2 style="margin-top:30px">💼 My Projects</h2>
+<div class="project">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300">
+<div><h3>1. Portfolio Website</h3><p>Made with HTML & GitHub Pages. Live on internet.</p></div>
+</div>
+<div class="project">
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300">
+<div><h3>2. AWS EC2 Server</h3><p>Created EC2 with Terraform. Hosted website on cloud.</p></div>
+</div>
+<div class="project">
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300">
+<div><h3>3. Coming Soon...</h3><p>Next project: Docker + CI/CD Pipeline</p></div>
+</div>
 
-<h2>My Projects</h2>
-<p>1. Portfolio Website - Made with HTML & GitHub<br>
-2. AWS EC2 Server - Made with Terraform</p>
+<h2 style="margin-top:30px">📩 Contact Me</h2>
+<div class="card" style="text-align:center">
+<p>Want to work with me?</p>
+<p style="margin-top:10px"><b>GitHub:</b> github.com/8374029267</p>
+<a class="btn" style="background:#38bdf8;color:white" href="https://github.com/8374029267">Follow on GitHub</a>
+</div>
+</div>
 
-<h2>Contact Me</h2>
-<p>GitHub: 8374029267.github.io/portfolio</p>
-<p>Made by Lenovo ❤️</p>
+<div class="footer">Made with ❤️ by Lenovo | © 2026</div>
+
 </body>
 </html>
