@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#0f172a;color:white;text-align:center;font-family:Arial;padding:30px}
+.box{background:white;color:black;width:260px;margin:auto;padding:20px;border-radius:15px}
+input{width:100%;height:40px;font-size:20px;text-align:right;margin-bottom:10px}
+button{width:55px;height:50px;font-size:18px;margin:4px;border:none;border-radius:10px;background:#e2e8f0}
+.equal{background:#38bdf8;color:white}
+.clear{background:#ef4444;color:white}
+</style>
+</head>
+<body>
+
+<h2>My Calculator 🧮</h2>
+<p>Made by Lenovo</p>
+
+<div class="box">
+<input id="screen" readonly>
+<br>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('+')">+</button>
+<br>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('-')">-</button>
+<br>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('*')">x</button>
+<br>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="clearScreen()" class="clear">C</button>
+<button onclick="add('/')">/</button>
+<br>
+<button onclick="calculate()" class="equal" style="width:230px">= Calculate</button>
+</div>
+
+<script>
+function add(value){
+  document.getElementById("screen").value += value;
+}
+function clearScreen(){
+  document.getElementById("screen").value = "";
+}
+function calculate(){
+  let result = document.getElementById("screen").value;
+  document.getElementById("screen").value = eval(result);
+}
+</script>
+
+<p><a href="index.html" style="color:white">← Back to Portfolio</a></p>
+</body>
+</html>
