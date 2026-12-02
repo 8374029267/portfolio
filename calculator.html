@@ -3,61 +3,78 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{background:#0f172a;color:white;text-align:center;font-family:Arial;padding:20px}
-.box{background:white;color:black;width:300px;margin:auto;padding:20px;border-radius:20px}
-#screen{width:100%;height:50px;font-size:26px;text-align:right;border:2px solid #e2e8f0;border-radius:10px;padding:5px;margin-bottom:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
-button{height:55px;font-size:20px;border:none;border-radius:12px;background:#f1f5f9;cursor:pointer}
-button:active{background:#cbd5e1}
-.op{background:#fef3c7}
-.equal{background:#38bdf8;color:white}
-.clear{background:#ef4444;color:white}
-.big{grid-column:span 2;background:#38bdf8;color:white}
+body{background:#f8fafc;font-family:Arial;padding:15px;text-align:center}
+.top{max-width:360px;margin:auto;background:white;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+.history{height:90px;overflow-y:auto;text-align:right;color:#94a3b8;font-size:14px;padding:5px}
+.history div{padding:2px 0;border-bottom:1px solid #f1f5f9}
+#screen{width:100%;border:none;font-size:36px;text-align:right;outline:none;padding:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:10px}
+button{height:60px;font-size:20px;border:none;border-radius:50px;background:#f1f5f9;cursor:pointer}
+button:active{background:#e2e8f0}
+.op{background:#ffedd5;color:#ea580c;font-weight:bold}
+.eq{background:#f97316;color:white;font-weight:bold}
+.clear{color:#ef4444;font-weight:bold}
 </style>
 </head>
 <body>
 
-<h2>My Calculator 🧮</h2>
-<p>Made by Lenovo</p>
-
-<div class="box">
+<div class="top">
+<div class="history" id="history"></div>
 <input id="screen" readonly placeholder="0">
+
 <div class="grid">
 <button onclick="clearScreen()" class="clear">C</button>
-<button onclick="add('(')">(</button>
-<button onclick="add(')')">)</button>
-<button onclick="add('/')" class="op">/</button>
+<button onclick="back()">⌫</button>
+<button onclick="add('%')">%</button>
+<button onclick="add('/')" class="op">÷</button>
 
 <button onclick="add('7')">7</button>
 <button onclick="add('8')">8</button>
 <button onclick="add('9')">9</button>
-<button onclick="add('*')" class="op">x</button>
+<button onclick="add('*')" class="op">×</button>
 
 <button onclick="add('4')">4</button>
 <button onclick="add('5')">5</button>
 <button onclick="add('6')">6</button>
-<button onclick="add('-')" class="op">-</button>
+<button onclick="add('-')" class="op">−</button>
 
 <button onclick="add('1')">1</button>
 <button onclick="add('2')">2</button>
 <button onclick="add('3')">3</button>
 <button onclick="add('+')" class="op">+</button>
 
-<button onclick="add('0')">0</button>
+<button onclick="add('0')" style="grid-column:span 2">0</button>
 <button onclick="add('.')">.</button>
-<button onclick="calculate()" class="big">=</button>
+<button onclick="calculate()" class="eq">=</button>
 </div>
 </div>
+
+<p><a href="index.html">← Back to Portfolio</a></p>
 
 <script>
-function add(v){ document.getElementById("screen").value += v; }
-function clearScreen(){ document.getElementById("screen").value = ""; }
+let screen = document.getElementById("screen");
+let historyBox = document.getElementById("history");
+
+function add(v){ screen.value += v; }
+function clearScreen(){ screen.value = ""; }
+function back(){ screen.value = screen.value.slice(0, -1); }
+
 function calculate(){
-  try{ document.getElementById("screen").value = eval(document.getElementById("screen").value); }
-  catch(e){ document.getElementById("screen").value = "Error"; }
+  try{
+    let old = screen.value;
+    let result = eval(old.replace(/%/g, "/100"));
+    // Add comma like 87,900
+    let prettyResult = Number(result).toLocaleString('en-IN');
+    let prettyOld = old.replace(/\*/g, '×').replace(/\//g, '÷');
+    
+    // Add to history like in photo
+    let div = document.createElement("div");
+    div.textContent = prettyOld + " = " + prettyResult;
+    historyBox.prepend(div);
+    
+    screen.value = result;
+  }catch(e){ screen.value = "Error"; }
 }
 </script>
-
-<p><a href="index.html" style="color:white">← Back to Portfolio</a></p>
 </body>
 </html>
