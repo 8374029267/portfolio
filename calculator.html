@@ -3,12 +3,16 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{background:#0f172a;color:white;text-align:center;font-family:Arial;padding:30px}
-.box{background:white;color:black;width:260px;margin:auto;padding:20px;border-radius:15px}
-input{width:100%;height:40px;font-size:20px;text-align:right;margin-bottom:10px}
-button{width:55px;height:50px;font-size:18px;margin:4px;border:none;border-radius:10px;background:#e2e8f0}
+body{background:#0f172a;color:white;text-align:center;font-family:Arial;padding:20px}
+.box{background:white;color:black;width:300px;margin:auto;padding:20px;border-radius:20px}
+#screen{width:100%;height:50px;font-size:26px;text-align:right;border:2px solid #e2e8f0;border-radius:10px;padding:5px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+button{height:55px;font-size:20px;border:none;border-radius:12px;background:#f1f5f9;cursor:pointer}
+button:active{background:#cbd5e1}
+.op{background:#fef3c7}
 .equal{background:#38bdf8;color:white}
 .clear{background:#ef4444;color:white}
+.big{grid-column:span 2;background:#38bdf8;color:white}
 </style>
 </head>
 <body>
@@ -17,41 +21,40 @@ button{width:55px;height:50px;font-size:18px;margin:4px;border:none;border-radiu
 <p>Made by Lenovo</p>
 
 <div class="box">
-<input id="screen" readonly>
-<br>
+<input id="screen" readonly placeholder="0">
+<div class="grid">
+<button onclick="clearScreen()" class="clear">C</button>
+<button onclick="add('(')">(</button>
+<button onclick="add(')')">)</button>
+<button onclick="add('/')" class="op">/</button>
+
 <button onclick="add('7')">7</button>
 <button onclick="add('8')">8</button>
 <button onclick="add('9')">9</button>
-<button onclick="add('+')">+</button>
-<br>
+<button onclick="add('*')" class="op">x</button>
+
 <button onclick="add('4')">4</button>
 <button onclick="add('5')">5</button>
 <button onclick="add('6')">6</button>
-<button onclick="add('-')">-</button>
-<br>
+<button onclick="add('-')" class="op">-</button>
+
 <button onclick="add('1')">1</button>
 <button onclick="add('2')">2</button>
 <button onclick="add('3')">3</button>
-<button onclick="add('*')">x</button>
-<br>
+<button onclick="add('+')" class="op">+</button>
+
 <button onclick="add('0')">0</button>
 <button onclick="add('.')">.</button>
-<button onclick="clearScreen()" class="clear">C</button>
-<button onclick="add('/')">/</button>
-<br>
-<button onclick="calculate()" class="equal" style="width:230px">= Calculate</button>
+<button onclick="calculate()" class="big">=</button>
+</div>
 </div>
 
 <script>
-function add(value){
-  document.getElementById("screen").value += value;
-}
-function clearScreen(){
-  document.getElementById("screen").value = "";
-}
+function add(v){ document.getElementById("screen").value += v; }
+function clearScreen(){ document.getElementById("screen").value = ""; }
 function calculate(){
-  let result = document.getElementById("screen").value;
-  document.getElementById("screen").value = eval(result);
+  try{ document.getElementById("screen").value = eval(document.getElementById("screen").value); }
+  catch(e){ document.getElementById("screen").value = "Error"; }
 }
 </script>
 
